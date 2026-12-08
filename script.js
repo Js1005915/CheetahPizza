@@ -46,7 +46,7 @@ function fillQuantity() {
 }
 
 //the greatest function ever
-function validateForm() {
+function validateForm(event) {
     //prevents the form from submitting
     event.preventDefault()
     //calls my clearErrors function - see below
@@ -154,4 +154,4 @@ fillpizzaSelect()
 fillQuantity()
 
 
-submitButtonObj.addEventListener("click", validateForm)
+submitButtonObj.addEventListener("submit", validateForm)

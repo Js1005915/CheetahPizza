@@ -1,26 +1,31 @@
 /* ==========================================================
-   Pizza order form
-   Direction: a pizzeria order slip on a gingham tablecloth.
-   Written to work whether this file loads before or after
-   Bootstrap (selectors are prefixed to beat Bootstrap's).
+   Pizza order form + thank-you receipt
+   Both pages share the gingham tablecloth. Receipt-only page
+   rules are scoped with body:has(#recieptArea), so no HTML
+   changes are needed.
    ========================================================== */
-
+ 
 :root {
   --tomato: #d2301a;
   --tomato-dark: #a82411;
   --basil: #2f6b3a;
   --char: #231f1c;
   --paper: #ffffff;
+  --receipt-paper: #fffdf8;
+  --muted: #6f675f;
   --crust: #fff3d6;
   --error-bg: #ffe7e1;
   --error-text: #8c1c0b;
 }
-
-/* ---------- Page: gingham tablecloth ---------- */
+ 
+/* ==========================================================
+   SHARED: gingham tablecloth
+   ========================================================== */
 html body {
   min-height: 100vh;
   margin: 0;
   padding: 2rem 1rem;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -32,8 +37,10 @@ html body {
     linear-gradient(90deg, rgba(210, 48, 26, 0.5) 50%, transparent 50%);
   background-size: 56px 56px;
 }
-
-/* ---------- The order slip ---------- */
+ 
+/* ==========================================================
+   ORDER FORM: a pizzeria order slip
+   ========================================================== */
 html body form {
   position: relative;
   width: 100%;
@@ -45,7 +52,7 @@ html body form {
   border-radius: 6px;
   box-shadow: 8px 8px 0 var(--char);
 }
-
+ 
 /* Title comes from CSS so the HTML stays untouched */
 form::before {
   content: "Order a pizza";
@@ -56,7 +63,7 @@ form::before {
   letter-spacing: -0.02em;
   color: var(--tomato);
 }
-
+ 
 form .form-intro {
   margin: 0.5rem 0 1.5rem;
   padding-bottom: 1.25rem;
@@ -65,7 +72,7 @@ form .form-intro {
   color: var(--char);
   border-bottom: 2px dashed var(--char); /* the tear-off line */
 }
-
+ 
 /* ---------- Labels ---------- */
 html body form label {
   display: block;
@@ -74,7 +81,7 @@ html body form label {
   font-weight: 600;
   color: var(--char);
 }
-
+ 
 /* ---------- Fields ---------- */
 html body form input[type="text"],
 html body form input[type="tel"],
@@ -94,11 +101,11 @@ html body form select {
   box-shadow: none;
   transition: background-color 0.15s, box-shadow 0.15s, border-color 0.15s;
 }
-
+ 
 form input::placeholder {
   color: #8a827b;
 }
-
+ 
 form select {
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -109,14 +116,14 @@ form select {
   background-repeat: no-repeat;
   background-position: right 0.9rem center;
 }
-
+ 
 html body form input:focus,
 html body form select:focus {
   outline: none;
   background-color: var(--crust);
   box-shadow: 4px 4px 0 var(--tomato);
 }
-
+ 
 /* ---------- Pizza type + quantity side by side ---------- */
 form .row-pair {
   display: grid;
@@ -124,11 +131,11 @@ form .row-pair {
   gap: 1rem;
   margin-top: 0;
 }
-
+ 
 form .row-pair > div {
   min-width: 0; /* lets selects shrink inside the grid */
 }
-
+ 
 /* ---------- Validation: your JS adds "alert alert-danger" ----------
    Bootstrap's .alert adds padding, margin and a pink fill meant for
    banners. These rules turn that into a proper invalid-field look. */
@@ -138,11 +145,11 @@ html body form select.alert {
   padding: 0.75rem 0.9rem;
   border-radius: 4px;
 }
-
+ 
 html body form select.alert {
   padding-right: 2.4rem;
 }
-
+ 
 html body form input.alert-danger,
 html body form select.alert-danger {
   color: var(--error-text);
@@ -151,14 +158,14 @@ html body form select.alert-danger {
   box-shadow: 4px 4px 0 var(--tomato);
   animation: nudge 0.35s ease-in-out;
 }
-
+ 
 html body form input.alert-danger:focus,
 html body form select.alert-danger:focus {
   background-color: var(--error-bg);
   box-shadow: 4px 4px 0 var(--tomato-dark);
 }
-
-/* Error message under the name field */
+ 
+/* Error messages under the fields */
 #customerNameErrorBox, #phoneNumberErrorBox, #pizzaTypeErrorBox, #quantityErrorBox {
   display: block;
   margin-top: 0.45rem;
@@ -166,17 +173,17 @@ html body form select.alert-danger:focus {
   font-weight: 600;
   color: var(--error-text);
 }
-
+ 
 #customerNameErrorBox:empty, #phoneNumberErrorBox:empty, #pizzaTypeErrorBox:empty, #quantityErrorBox:empty {
   display: none;
 }
-
+ 
 @keyframes nudge {
   0%, 100% { transform: translateX(0); }
   25%      { transform: translateX(-5px); }
   75%      { transform: translateX(5px); }
 }
-
+ 
 /* ---------- Submit ---------- */
 html body form button[type="submit"] {
   display: block;
@@ -195,45 +202,194 @@ html body form button[type="submit"] {
   cursor: pointer;
   transition: transform 0.1s, box-shadow 0.1s, background-color 0.15s;
 }
-
+ 
 html body form button[type="submit"]:hover {
   background-color: var(--tomato-dark);
 }
-
+ 
 html body form button[type="submit"]:active {
   transform: translate(4px, 4px);
   box-shadow: 0 0 0 var(--char);
 }
-
+ 
 html body form button[type="submit"]:focus-visible {
   outline: 3px solid var(--basil);
   outline-offset: 3px;
 }
-
-/* ---------- Small screens ---------- */
+ 
+/* ==========================================================
+   THANK-YOU PAGE: a thermal-paper receipt
+   Labels come from CSS, so your script can keep filling in
+   the values with textContent.
+   ========================================================== */
+html body:has(#recieptArea) {
+  padding: 3rem 1rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+ 
+#recieptArea {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  box-sizing: border-box;
+  padding: 2rem 1.75rem 2.25rem;
+  background: var(--receipt-paper);
+  /* drop-shadow follows the zigzag edges, box-shadow would not */
+  filter: drop-shadow(6px 6px 0 var(--char));
+}
+ 
+/* Torn zigzag edges, top and bottom */
+#recieptArea::before,
+#recieptArea::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-repeat: repeat-x;
+  background-size: 16px 8px;
+}
+ 
+#recieptArea::before {
+  top: -7px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpolygon points='0,8 8,0 16,8' fill='%23fffdf8'/%3E%3C/svg%3E");
+}
+ 
+#recieptArea::after {
+  bottom: -7px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpolygon points='0,0 16,0 8,8' fill='%23fffdf8'/%3E%3C/svg%3E");
+}
+ 
+/* ---------- Heading ---------- */
+#recieptArea h1 {
+  margin: 0 0 1.25rem;
+  padding-bottom: 1.25rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--tomato);
+  border-bottom: 2px dashed var(--char);
+}
+ 
+/* ---------- Line items: label on the left, value on the right ---------- */
+#recieptArea h2,
+#recieptArea h3,
+#recieptArea h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.55rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: right;
+  overflow-wrap: anywhere;
+  border-bottom: 1px dotted var(--muted);
+}
+ 
+#recieptArea h2::before,
+#recieptArea h3::before,
+#recieptArea h4::before {
+  flex: none;
+  font-weight: 400;
+  color: var(--muted);
+}
+ 
+#customerName::before  { content: "Name"; }
+#phoneNumber::before   { content: "Phone"; }
+#pizzaType::before     { content: "Pizza"; }
+#pizzaQuantity::before { content: "Quantity"; }
+#subtotal::before      { content: "Subtotal"; }
+#tax::before           { content: "Tax"; }
+#finalTotal::before    { content: "Total"; }
+ 
+/* Dashed breaks before the order and before the totals */
+#recieptArea #pizzaType,
+#recieptArea #subtotal {
+  margin-top: 1rem;
+  padding-top: 1.1rem;
+  border-top: 2px dashed var(--char);
+}
+ 
+#recieptArea #pizzaQuantity,
+#recieptArea #tax {
+  border-bottom: 0;
+}
+ 
+#recieptArea #finalTotal {
+  margin-top: 0.5rem;
+  padding: 1rem 0 0;
+  font-size: 1.35rem;
+  color: var(--tomato);
+  border-top: 2px solid var(--char);
+  border-bottom: 0;
+}
+ 
+#recieptArea #finalTotal::before {
+  font-weight: 700;
+  color: var(--char);
+}
+ 
+/* ==========================================================
+   RESPONSIVE, MOTION AND PRINT
+   ========================================================== */
 @media (max-width: 420px) {
   html body form {
     padding: 1.5rem 1.25rem 1.75rem;
     box-shadow: 6px 6px 0 var(--char);
   }
-
+ 
   form .row-pair {
     grid-template-columns: 1fr;
     gap: 0;
   }
-
+ 
   form .row-pair > div + div label {
     margin-top: 1.25rem;
   }
 }
-
+ 
+@media (max-width: 400px) {
+  #recieptArea {
+    padding: 1.75rem 1.25rem 2rem;
+  }
+ 
+  #recieptArea h1 {
+    font-size: 1.25rem;
+  }
+}
+ 
 @media (prefers-reduced-motion: reduce) {
   html body form input.alert-danger,
   html body form select.alert-danger {
     animation: none;
   }
-
+ 
   * {
     transition: none !important;
   }
 }
+ 
+/* Printing: just the receipt, no tablecloth */
+@media print {
+  html body:has(#recieptArea) {
+    background: none;
+    min-height: 0;
+    padding: 0;
+  }
+ 
+  #recieptArea {
+    filter: none;
+    max-width: none;
+  }
+ 
+  #recieptArea::before,
+  #recieptArea::after {
+    display: none;
+  }
+}
+ 
