@@ -40,13 +40,14 @@ function fillQuantity() {
     for (let i = 0; i < 10; i++) {
         newoption = document.createElement("option")
         newoption.value = i
-        newoption.textContent = i + 1
+        newoption.textContent = i
         pizzaQuantityObj.appendChild(newoption)
     }
 }
 
 //the greatest function ever
 function validateForm(event) {
+
     //prevents the form from submitting
     event.preventDefault()
     //calls my clearErrors function - see below
@@ -111,7 +112,7 @@ function validateForm(event) {
     }
 
     //checks if the quantity is null or 0, adds warning
-    if (pizzaQuantityObj.value === "Null") {
+    if (pizzaQuantityObj.value == 0) {
         pizzaQuantityValidated = false
         console.log("Pizza Quantity failed")
         pizzaQuantityObj.classList.add("alert", "alert-danger")
@@ -154,4 +155,4 @@ fillpizzaSelect()
 fillQuantity()
 
 
-submitButtonObj.addEventListener("submit", validateForm)
+form.addEventListener("submit", validateForm)

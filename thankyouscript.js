@@ -25,6 +25,7 @@ pizzaTypeObj.innerText = pizza
 pizzaQuantityObj.innerText = quantity
 
 
+
 //getting all of the other objects in the page
 subtotalObj = document.getElementById("subtotal")
 finalTotalObj = document.getElementById("finalTotal")
